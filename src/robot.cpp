@@ -2,6 +2,7 @@
 bool engaged = false;
 
 Robot::Robot()
+    // make sure commas and defs are in the right order, otherwise it won't compile
     : leftMotors({-11, -12}, pros::MotorGearset::blue),
       rightMotors({19, 20}, pros::MotorGearset::blue),
       cascade({-1, 7}, pros::MotorGearset::blue),

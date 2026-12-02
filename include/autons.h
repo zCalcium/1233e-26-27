@@ -5,6 +5,7 @@
 
 class Autons {
     public:
+        // pointers
         Autons(std::shared_ptr<Robot> robot);
         void redRight();
         void redLeft();
