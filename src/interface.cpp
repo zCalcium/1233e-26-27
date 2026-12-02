@@ -90,7 +90,14 @@ void randomizeTrail(lv_obj_t* label) {
 }
 
 void tick(lv_timer_t*) {
+    bool animate = pros::competition::is_disabled();
     for (Drop& d : drops) {
+        if (!animate) {
+            lv_obj_add_flag(d.label, LV_OBJ_FLAG_HIDDEN);
+            continue;
+        }
+        lv_obj_remove_flag(d.label, LV_OBJ_FLAG_HIDDEN);
+
         d.y += d.speed;
         if (d.y > SCREEN_H) {
             d.y = -150 - std::rand() % 120;
