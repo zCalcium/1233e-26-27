@@ -3,7 +3,7 @@
 #include "main.h"
 #include "robot.h"
 
-
+Autons::Autons(std::shared_ptr<Robot> robot) : robot(std::move(robot)) {}
 
 void Autons::redRight() {
     robot->chassis.setPose(-33,-52,45);

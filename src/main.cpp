@@ -6,7 +6,9 @@
 #include "interface.h"
 #include "autons.h"
 
+// pointers
 std::shared_ptr<Robot> robot = std::make_shared<Robot>();
+Autons autons(robot);
 
 int cascadeTimer=61, repeatFix[3]={0,0,0};
 
@@ -16,14 +18,12 @@ pros::Controller controller(pros::E_CONTROLLER_MASTER);
 void initialize() {
 	robot->toggleClaw();
     pros::lcd::initialize();
-	
+	interface::init();
     robot->chassis.calibrate();
 	robot->cascade.set_zero_position(0);
+	interface::print(0, "> ready to go");
 }
 
-/**
- * Runs while the robot is disabled
- */
 void disabled() {}
 
 void competition_initialize() {}
@@ -35,19 +35,19 @@ ASSET(example_txt);
 void autonomous() {
 	switch (interface::selected()) {
 		case interface::Auton::RED_LEFT:
-			Autons::redLeft();
+			autons.redLeft();
 			break;
 		case interface::Auton::RED_RIGHT:
-			Autons::redRight();
+			autons.redRight();
 			break;
 		case interface::Auton::BLUE_LEFT:
-			Autons::blueLeft();
+			autons.blueLeft();
 			break;
 		case interface::Auton::BLUE_RIGHT:
-			Autons::blueRight();
+			autons.blueRight();
 			break;
 		case interface::Auton::SKILLS:
-			Autons::skills();
+			autons.skills();
 			break;
 		default:
 			break;
