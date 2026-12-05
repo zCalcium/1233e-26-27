@@ -6,7 +6,28 @@
 Autons::Autons(std::shared_ptr<Robot> robot) : robot(std::move(robot)) {}
 
 void Autons::redRight() {
-    robot->chassis.setPose(-33,-52,45);
+    // 3 pins
+	robot->chassis.setPose(0, -68, 0);
+
+	// toggle
+
+	robot->chassis.moveToPoint(0, -64, 1000, {.maxSpeed = 100}, false);
+	robot->chassis.moveToPoint(0, -68, 1000, {.forwards = false, .maxSpeed = 100}, false);
+	robot->chassis.moveToPoint(0, -64, 1000, {.maxSpeed = 100}, false);
+	robot->chassis.moveToPoint(0, -68, 1000, {.forwards = false, .maxSpeed = 100}, false);
+
+	// drop preload
+
+	robot->cascade.move_absolute(-100, 300);
+	robot->chassis.moveToPose(26, -48, 90, 1000, {.maxSpeed = 100}, false);
+	robot->ratchet.move(127);
+	pros::delay(400);
+	robot->cascade.move_absolute(0, 300);
+	robot->ratchet.move(-127);
+
+}
+void Autons::redLeft() {
+	robot->chassis.setPose(-33,-52,45);
 	robot->chassis.setBrakeMode(pros::E_MOTOR_BRAKE_HOLD);
     robot->chassis.moveToPoint(-23, -42, 1000, {.maxSpeed = 60}, false);
 	robot->chassis.setBrakeMode(pros::E_MOTOR_BRAKE_COAST);
@@ -65,9 +86,6 @@ void Autons::redRight() {
 	robot->leftMotors.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
 	robot->rightMotors.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
 	robot->chassis.moveToPoint(0, 0, 2000, {.maxSpeed = 100}, false);
-}
-void Autons::redLeft() {
-
 }
 void Autons::blueRight() {
 

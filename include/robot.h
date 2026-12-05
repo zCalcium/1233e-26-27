@@ -10,10 +10,12 @@ public:
 
     void resetCascade();
     void toggleClaw();
+    void moveAndTurn(double x, double y, double timeoutLat, double angleX, double angleY, double timeoutTurn, double maxSpeed, double maxTurnSpeed, bool forwards);
 
     pros::MotorGroup leftMotors;
     pros::MotorGroup rightMotors;
     pros::MotorGroup cascade;
+    pros::MotorGroup ratchet;
 
     pros::adi::Pneumatics claw;
 

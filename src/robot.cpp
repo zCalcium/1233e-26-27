@@ -6,6 +6,7 @@ Robot::Robot()
     : leftMotors({-11, -12}, pros::MotorGearset::blue),
       rightMotors({19, 20}, pros::MotorGearset::blue),
       cascade({-1, 7}, pros::MotorGearset::blue),
+      ratchet({-2, 3}, pros::MotorGearset::blue),
       claw('A', false),
       verticalEnc(18),
       imu(5),
@@ -44,4 +45,8 @@ void Robot::toggleClaw() {
 		claw.set_value(true);
 		engaged = true;
 	}
+}
+void Robot::moveAndTurn(double x, double y, double timeoutLat, double angleX, double angleY, double timeoutTurn, double maxSpeed, double maxTurnSpeed, bool forwards) {
+    chassis.moveToPoint(x, y, timeoutLat, {.forwards = forwards, .maxSpeed = maxSpeed}, false);
+    chassis.turnToPoint(angleX, angleY, timeoutTurn, {.forwards = forwards, .maxSpeed = maxTurnSpeed}, false);
 }
